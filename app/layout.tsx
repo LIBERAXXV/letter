@@ -26,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 			lang="en"
 			className={`${geistSans.variable} ${geistMono.variable} ${eduFont.variable} h-full antialiased`}
 		>
-			<body className="relative h-dvh flex flex-col m-0 p-0 bg-background">
+			<body className="relative min-h-dvh flex flex-col items-center justify-center m-0 p-0 bg-background">
 				<div
 					aria-hidden="true"
 					className="fixed inset-0 -z-20 bg-cover bg-center bg-no-repeat pointer-events-none opacity-60"

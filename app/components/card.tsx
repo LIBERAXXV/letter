@@ -6,9 +6,15 @@ type Content = {
 	header?: string;
 	subHeader?: string;
 	description?: string;
+	remarks?: string;
 };
 
-export default function Card({ header, subHeader, description }: Content) {
+export default function Card({
+	header,
+	subHeader,
+	description,
+	remarks,
+}: Content) {
 	const [open, setOpen] = useState(false);
 	const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -41,23 +47,50 @@ export default function Card({ header, subHeader, description }: Content) {
 		<div
 			onClick={CardOpen}
 			style={{ backgroundImage: "url('/card-background.webp')" }}
-			className={`bg-cover bg-center bg-no-repeat rounded-xl max-w-2xl z-50 cursor-pointer shadow-2xl py-4 transition-[width,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-				open ? "w-full px-6 sm:px-10" : "w-36 px-4"
+			className={`relative bg-cover bg-center bg-no-repeat rounded-xl max-w-2xl z-50 cursor-pointer shadow-2xl transition-[width,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+				open ? "w-full px-6 sm:px-16 py-6 sm:py-18" : "w-108 px-4"
 			}`}
 		>
+			<div
+				className={`absolute top-0 ${open ? "hidden sm:block sm:right-130" : "left-0"}`}
+			>
+				<img src="flower1.webp" alt="" className={`${open ? "w-full" : "w-30"}`}/>
+			</div>
+			<div
+				className={`absolute bottom-0 ${open ? "hidden sm:block sm:left-130" : "right-0"}`}
+			>
+				<img
+					src="flower2.webp"
+					alt=""
+					className={`${open ? "w-full" : "w-20"}`}
+				/>
+			</div>
+			<div
+				className={`absolute bottom-0 ${open ? "hidden sm:block top-2 sm:left-140" : "top-2 right-0"}`}
+			>
+				<img
+					src="flower3.webp"
+					alt=""
+					className={`${open ? "w-full" : "w-15"}`}
+				/>
+			</div>
 			{/* Closed label */}
 			<div
-				className={`flex items-center justify-center overflow-hidden transition-all duration-300 ${
-					open
-						? "max-h-0 opacity-0 pointer-events-none"
-						: "max-h-8 opacity-100"
+				className={`relative flex items-center justify-center overflow-hidden transition-all duration-300 ${
+					open ? "opacity-0 pointer-events-none" : "h-60 opacity-100"
 				}`}
 			>
-				<span className="text-base font-semibold text-amber-700 whitespace-nowrap leading-none select-none">
+				{/* <span className="text-base font-semibold text-amber-700 whitespace-nowrap leading-none select-none">
 					Patricia
-				</span>
+				</span> */}
+				<div className="absolute right-0 sm:right-30">
+					<img
+						src="string.png"
+						alt=""
+						className="-rotate-90 w-full sm:w-80 h-auto"
+					/>
+				</div>
 			</div>
-
 			{/* Expandable body */}
 			<div
 				className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -79,8 +112,14 @@ export default function Card({ header, subHeader, description }: Content) {
 							</h3>
 						)}
 						{description && (
-							<p className="text-base/6 font-cursive indent-12 text-justify select-none">
+							<p className="text-base/6 font-cursive indent-12 text-justify select-none mb-8">
 								{description}
+							</p>
+						)}
+
+						{remarks && (
+							<p className="text-base/6 font-cursive text-justify select-none">
+								{remarks}
 							</p>
 						)}
 					</div>
@@ -88,4 +127,4 @@ export default function Card({ header, subHeader, description }: Content) {
 			</div>
 		</div>
 	);
-}	
+}
