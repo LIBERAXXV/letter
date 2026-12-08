@@ -5,6 +5,7 @@
 	/* Standard (Firefox & modern Chrome/Edge) */
 	scrollbar-width: none;
 }
+
 :root {
 	--background: #1e1611;
 	--foreground: #eae3d2;
